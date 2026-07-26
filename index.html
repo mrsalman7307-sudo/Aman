@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Wedding Chronicle — Kamran Azam & Ilma (Brother Aman Edition)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Orbitron:wght@400;600;700;900&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#030712',
+            cyberCard: '#0a1020',
+            neonCyan: '#00f3ff',
+            neonGold: '#E2C070',
+            champagneLight: '#F5E3B3',
+            pearl: '#F2F7F4',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+            orbitron: ['"Orbitron"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-color: #030712;
+      --neon-cyan: #00f3ff;
+      --neon-gold: #E2C070;
+      --glass-bg: rgba(10, 16, 32, 0.75);
+      --glass-border: rgba(0, 243, 255, 0.3);
+    }
+
+    html, body {
+      background-color: var(--bg-color);
+      color: #F2F7F4;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #app-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-wrapper {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    section {
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    h1, h2, h3, .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* High Tech Glassmorphism Card Style */
+    .tech-glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 0 35px rgba(0, 243, 255, 0.15), inset 0 0 20px rgba(0, 243, 255, 0.05);
+      position: relative;
+    }
+
+    /* Holographic Corner HUD Accents */
+    .tech-glass-card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px;
+      width: 22px; height: 22px;
+      border-top: 2px solid var(--neon-cyan);
+      border-left: 2px solid var(--neon-cyan);
+      border-top-left-radius: 8px;
+      filter: drop-shadow(0 0 6px var(--neon-cyan));
+    }
+
+    .tech-glass-card::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; right: -2px;
+      width: 22px; height: 22px;
+      border-bottom: 2px solid var(--neon-gold);
+      border-right: 2px solid var(--neon-gold);
+      border-bottom-right-radius: 8px;
+      filter: drop-shadow(0 0 6px var(--neon-gold));
+    }
+
+    /* Tech Pill Badge Style */
+    .tech-pill-badge {
+      background: linear-gradient(180deg, rgba(0, 243, 255, 0.12) 0%, rgba(226, 192, 112, 0.08) 100%);
+      border: 1px solid rgba(0, 243, 255, 0.4);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Cyber Shimmer Text Effect */
+    .gold-engraved-text {
+      background: linear-gradient(
+        120deg,
+        #B8933E 0%,
+        #F5E3B3 25%,
+        #FFFFFF 50%,
+        #00f3ff 75%,
+        #E2C070 100%
+      );
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shine 5s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    /* Top Corner Laser Beam Animation */
+    .laser-beam-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--neon-cyan) 30%, var(--neon-gold) 70%, transparent 100%);
+      background-size: 200% 100%;
+      animation: laserSweep 3s linear infinite;
+      z-index: 60;
+      box-shadow: 0 0 12px var(--neon-cyan), 0 0 20px var(--neon-gold);
+    }
+
+    @keyframes laserSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Mouse Scroll Icon Indicator */
+    .mouse-icon {
+      width: 22px;
+      height: 36px;
+      border: 2px solid var(--neon-cyan);
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+    }
+
+    .mouse-dot {
+      width: 4px;
+      height: 7px;
+      background-color: var(--neon-cyan);
+      border-radius: 2px;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: mouseScroll 1.8s infinite;
+      box-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    @keyframes mouseScroll {
+      0% { top: 6px; opacity: 1; }
+      100% { top: 20px; opacity: 0; }
+    }
+
+    /* Custom Tech Cursor */
+    #cursor-dot {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 6px; height: 6px;
+      background-color: var(--neon-cyan);
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    #cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 38px; height: 38px;
+      border: 1px dashed rgba(0, 243, 255, 0.5);
+      border-radius: 50%;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Equalizer Sound Wave Animation */
+    .eq-bar {
+      width: 2px;
+      background-color: #00f3ff;
+      animation: eqAnim 1s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+    .eq-bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+    .eq-bar:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+
+    @keyframes eqAnim {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* Touch Ripple Effect */
+    .touch-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 243, 255, 0.5) 0%, rgba(226, 192, 112, 0) 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleAnim 0.8s ease-out forwards;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: translate(-50%, -50%) scale(3.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- Sleek Top Laser Glow Beam Animation -->
+  <div class="laser-beam-top"></div>
+
+  <!-- Top Corner Ambient HUD Bracket Lights -->
+  <div class="fixed top-2 left-2 z-50 pointer-events-none opacity-80">
+    <div class="w-4 h-4 border-t-2 border-l-2 border-neonCyan shadow-[0_0_8px_#00f3ff]"></div>
+  </div>
+  <div class="fixed top-2 right-2 z-50 pointer-events-none opacity-80">
+    <div class="w-4 h-4 border-t-2 border-r-2 border-neonCyan shadow-[0_0_8px_#00f3ff]"></div>
+  </div>
+
+  <!-- Desktop Custom Tech Cursor -->
+  <div id="cursor-dot" class="hidden md:block"></div>
+  <div id="cursor-ring" class="hidden md:block"></div>
+
+  <!-- 2D High Tech Node Particle Canvas -->
+  <canvas id="tech-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- TOP RIGHT AUDIO CONTROL BUTTON -->
+  <div class="fixed top-6 right-6 md:top-8 md:right-10 z-50">
+    <button id="btn-sound" title="Toggle Tech Audio" class="tech-pill-badge px-5 py-2.5 rounded-full flex items-center gap-2.5 hover:border-neonCyan transition-all duration-300 cursor-pointer group">
+      <span class="font-orbitron text-xs text-neonCyan font-medium tracking-wider">🎵 System Sound</span>
+      <div id="eq-icon" class="flex items-center gap-1 hidden">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app-container">
+    <div id="scroll-wrapper" class="scroll-wrapper">
+
+      <!-- ==========================================
+           SECTION 1: THE WEDDING CHRONICLE
+      =========================================== -->
+      <section id="section-1" class="px-6 text-center">
+        <div class="max-w-xl mx-auto flex flex-col items-center relative z-10 pt-4">
+          
+          <!-- Top Pill Badge "THE WEDDING CHRONICLE" -->
+          <div class="tech-pill-badge px-8 py-2.5 rounded-full mb-8">
+            <span class="font-orbitron text-xs sm:text-sm tracking-[0.25em] uppercase text-neonCyan font-semibold drop-shadow">
+              The Wedding Chronicle
+            </span>
+          </div>
+
+          <!-- Subtitle -->
+          <p class="font-cormorant italic text-xl sm:text-2xl md:text-3xl text-pearl/80 mb-6 font-normal">
+            Together with their families
+          </p>
+
+          <!-- Names Stacking -->
+          <h1 class="font-cormorant text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-none flex flex-col items-center text-pearl mb-6">
+            <span>Kamran Azam</span>
+            <span class="text-neonGold font-serif italic font-light text-3xl sm:text-5xl md:text-6xl my-1 sm:my-2">&amp;</span>
+            <span>Ilma</span>
+          </h1>
+
+          <!-- Date Pill Badge -->
+          <div class="tech-pill-badge px-8 py-2.5 rounded-full mt-2">
+            <span class="font-orbitron text-xs sm:text-sm tracking-[0.2em] text-neonGold font-medium">
+              3 November 2026
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Mouse Scroll Indicator -->
+        <div id="scroll-indicator" class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none opacity-85 transition-all duration-500">
+          <div class="mouse-icon">
+            <div class="mouse-dot"></div>
+          </div>
+          <span class="font-orbitron text-[9px] tracking-[0.25em] uppercase text-neonCyan font-medium">
+            Scroll To Experience
+          </span>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 2: DEDICATED TO BROTHER AMAN
+      =========================================== -->
+      <section id="section-2" class="px-6 text-center">
+        <div class="max-w-2xl mx-auto flex flex-col items-center relative z-20">
+          
+          <div class="w-full max-w-md h-[1.5px] relative mb-8 overflow-hidden">
+            <div id="gold-line-draw" class="absolute top-0 left-0 h-full w-full bg-gradient-to-r from-transparent via-neonCyan to-transparent transform -translate-x-full transition-transform duration-1000"></div>
+          </div>
+
+          <!-- Brother Badge -->
+          <div id="s2-badge" class="tech-pill-badge px-7 py-2 rounded-full mb-6">
+            <span id="recipient-badge-text" class="font-orbitron text-xs sm:text-sm tracking-[0.25em] uppercase text-neonGold font-semibold">
+              Bhai
+            </span>
+          </div>
+
+          <!-- Name: Aman -->
+          <h2 id="s2-name" class="font-cormorant text-5xl sm:text-7xl md:text-8xl font-normal tracking-wide gold-engraved-text mb-6">
+            Aman
+          </h2>
+
+          <p id="s2-subtext" class="font-cormorant text-xl sm:text-3xl md:text-4xl font-light italic leading-relaxed text-pearl/90 max-w-lg">
+            "This page has been lovingly prepared especially for you, my dearest brother."
+          </p>
+
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 3: HEART MESSAGE
+      =========================================== -->
+      <section id="section-3" class="px-6">
+        <div id="s3-card" class="max-w-2xl w-full tech-glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+          
+          <div class="absolute -top-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <p class="font-orbitron text-xs sm:text-sm uppercase tracking-[0.3em] text-neonCyan mb-6 font-medium">
+            A Message From Our Hearts
+          </p>
+
+          <h3 class="font-cormorant text-2xl sm:text-4xl md:text-5xl font-light leading-relaxed mb-6 text-pearl">
+            Having a brother like you is a true blessing. Thank you for always standing by us, sharing in our joy, and bringing endless happiness to our lives.
+          </h3>
+
+          <p class="font-cormorant text-xl sm:text-2xl md:text-3xl italic font-light leading-relaxed text-champagneLight">
+            May your journey always be filled with boundless success, good health, and peace.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 4: GRATITUDE & DUA
+      =========================================== -->
+      <section id="section-4" class="px-6 text-center">
+        <div class="max-w-2xl mx-auto flex flex-col items-center">
+          
+          <div class="font-orbitron text-xs text-neonCyan uppercase tracking-widest mb-3 border border-neonCyan/30 px-4 py-1 rounded-full bg-black/40">
+            SYSTEM PROTOCOL — DUA
+          </div>
+
+          <h2 class="font-cormorant text-5xl sm:text-7xl md:text-8xl font-light mb-3 text-pearl tracking-tight">
+            JazakAllahu Khairan
+          </h2>
+
+          <p class="font-cormorant text-2xl sm:text-4xl md:text-5xl font-light italic mb-8 text-neonGold">
+            Please Remember Us In Your Sincere Duas <span class="inline-block transition-transform hover:scale-125 duration-300">🤲</span>
+          </p>
+
+          <div class="tech-glass-card rounded-2xl px-8 py-5 sm:px-10 sm:py-6 max-w-lg border border-neonCyan/30 shadow-lg mb-8">
+            <p class="font-cormorant text-lg sm:text-2xl md:text-3xl font-light italic leading-relaxed text-pearl/90">
+              "The greatest gift you can give us as we begin this new chapter is your sincere prayer."
+            </p>
+          </div>
+
+          <!-- Blessing Action Button -->
+          <button id="btn-secret-star" class="tech-pill-badge px-8 py-3.5 rounded-full text-neonCyan font-orbitron text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold hover:shadow-[0_0_25px_rgba(0,243,255,0.4)] transition-all duration-300 transform hover:scale-105 cursor-pointer">
+            Activate Brother's Blessing ⚡
+          </button>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- HUD NAVIGATION TIMELINE FOOTER -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 px-6 py-4 pointer-events-none">
+    <div class="max-w-xs mx-auto flex flex-col gap-2">
+      <div class="w-full h-[2px] bg-white/10 relative rounded-full overflow-hidden">
+        <div id="timeline-progress-fill" class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-neonCyan via-neonGold to-champagneLight transition-all duration-300"></div>
+      </div>
+      
+      <div class="flex justify-between items-center font-orbitron text-[10px]">
+        <button id="step-01" class="timeline-step px-2.5 py-1 rounded border border-neonCyan text-neonCyan bg-neonCyan/20 font-bold shadow-[0_0_8px_rgba(0,243,255,0.4)] transition-all pointer-events-auto cursor-pointer">NODE 01</button>
+        <button id="step-02" class="timeline-step px-2.5 py-1 rounded border border-white/20 text-pearl/40 bg-white/5 font-light transition-all pointer-events-auto cursor-pointer">NODE 02</button>
+        <button id="step-03" class="timeline-step px-2.5 py-1 rounded border border-white/20 text-pearl/40 bg-white/5 font-light transition-all pointer-events-auto cursor-pointer">NODE 03</button>
+        <button id="step-04" class="timeline-step px-2.5 py-1 rounded border border-white/20 text-pearl/40 bg-white/5 font-light transition-all pointer-events-auto cursor-pointer">NODE 04</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SECRET BLESSING POPUP MODAL -->
+  <div id="modal-secret-star" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/85 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-500">
+    <div class="tech-glass-card max-w-md w-full rounded-3xl p-8 sm:p-10 text-center relative border border-neonCyan/60 shadow-2xl transform scale-90 transition-transform duration-300">
+      
+      <div class="w-14 h-14 rounded-full bg-neonCyan/20 text-neonCyan mx-auto flex items-center justify-center mb-5 border border-neonCyan/40 shadow-[0_0_15px_rgba(0,243,255,0.4)]">
+        <svg class="w-7 h-7 text-neonCyan" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <p class="font-cormorant text-2xl sm:text-3xl font-light italic leading-relaxed mb-6 text-pearl">
+        "May Allah bless our bond of brotherhood with everlasting happiness, success, and protection."
+      </p>
+
+      <!-- Modal Close Button Updated To "AMEEN" -->
+      <button id="close-modal-secret" class="tech-pill-badge px-8 py-2.5 rounded-full font-orbitron text-xs uppercase tracking-widest text-neonCyan font-bold hover:bg-neonCyan/20 transition-all cursor-pointer">
+        AMEEN
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- ==========================================
+       LOGIC & 2D CANVAS JS
+  =========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // 1. 2D High Tech Node Network Canvas Background Setup
+      const canvas = document.getElementById('tech-bg-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width, height;
+      let nodes = [];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      class Node {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.8;
+          this.vy = (Math.random() - 0.5) * 0.8;
+          this.radius = Math.random() * 2 + 1;
+          this.color = Math.random() > 0.4 ? '#00f3ff' : '#E2C070';
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = this.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      // Nodes Population
+      const nodeCount = window.innerWidth < 768 ? 40 : 80;
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push(new Node());
+      }
+
+      // 2D Network Connections Draw Loop
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          nodes[i].update();
+          nodes[i].draw();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.strokeStyle = `rgba(0, 243, 255, ${0.25 - dist / 520})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+      animateCanvas();
+
+
+      // 2. GSAP Smooth Section Navigation & Dynamic Scroll Indicator Hide/Show
+      const scrollWrapper = document.getElementById('scroll-wrapper');
+      const progressFill = document.getElementById('timeline-progress-fill');
+      const lineDraw = document.getElementById('gold-line-draw');
+      const scrollIndicator = document.getElementById('scroll-indicator');
+
+      const steps = [
+        document.getElementById('step-01'),
+        document.getElementById('step-02'),
+        document.getElementById('step-03'),
+        document.getElementById('step-04')
+      ];
+
+      let currentIndex = 0;
+      let isAnimating = false;
+      const totalSections = 4;
+
+      function goToSection(index) {
+        if (index < 0 || index >= totalSections || isAnimating) return;
+        isAnimating = true;
+        currentIndex = index;
+
+        // Dynamic Hide "Scroll To Experience" on Section 2, 3, 4
+        if (scrollIndicator) {
+          if (index > 0) {
+            scrollIndicator.style.opacity = '0';
+            scrollIndicator.style.pointerEvents = 'none';
+          } else {
+            scrollIndicator.style.opacity = '0.85';
+          }
+        }
+
+        // Smooth Vertical Slide via GSAP
+        gsap.to(scrollWrapper, {
+          y: `-${index * 100}vh`,
+          duration: 1.2,
+          ease: 'power3.inOut',
+          onComplete: () => { isAnimating = false; }
+        });
+
+        // Timeline HUD Progress Bar Update
+        if (progressFill) {
+          progressFill.style.width = `${(index / (totalSections - 1)) * 100}%`;
+        }
+
+        steps.forEach((step, idx) => {
+          if (!step) return;
+          if (idx === index) {
+            step.className = 'timeline-step px-2.5 py-1 rounded border border-neonCyan text-neonCyan bg-neonCyan/20 font-bold shadow-[0_0_8px_rgba(0,243,255,0.4)] transition-all pointer-events-auto cursor-pointer';
+          } else {
+            step.className = 'timeline-step px-2.5 py-1 rounded border border-white/20 text-pearl/40 bg-white/5 font-light transition-all pointer-events-auto cursor-pointer';
+          }
+        });
+
+        if (index === 1 && lineDraw) {
+          lineDraw.style.transform = 'translateX(0%)';
+        }
+      }
+
+      // Mouse Wheel Navigation
+      window.addEventListener('wheel', (e) => {
+        if (isAnimating) return;
+        if (e.deltaY > 25) goToSection(currentIndex + 1);
+        else if (e.deltaY < -25) goToSection(currentIndex - 1);
+      }, { passive: true });
+
+      // Touch Navigation
+      let touchStartY = 0;
+      window.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+
+        const touch = e.touches[0];
+        const ripple = document.createElement('div');
+        ripple.className = 'touch-ripple';
+        ripple.style.left = `${touch.clientX}px`;
+        ripple.style.top = `${touch.clientY}px`;
+        ripple.style.width = '50px';
+        ripple.style.height = '50px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 800);
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        if (isAnimating) return;
+        const diffY = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(diffY) > 40) {
+          if (diffY > 0) goToSection(currentIndex + 1);
+          else goToSection(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      // Keyboard Arrows
+      window.addEventListener('keydown', (e) => {
+        if (isAnimating) return;
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') goToSection(currentIndex + 1);
+        else if (e.key === 'ArrowUp' || e.key === 'PageUp') goToSection(currentIndex - 1);
+      });
+
+      steps.forEach((step, idx) => {
+        if (step) step.addEventListener('click', () => goToSection(idx));
+      });
+
+
+      // 3. Custom Tech Cursor Positioning
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorRing = document.getElementById('cursor-ring');
+
+      window.addEventListener('mousemove', (e) => {
+        if (cursorDot) cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+        if (cursorRing) cursorRing.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      });
+
+
+      // 4. Web Audio Synthesizer Engine
+      let audioCtx = null;
+      let masterGain = null;
+      let isSoundPlaying = false;
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        const techFreqs = [220.00, 329.63, 440.00, 659.25];
+        techFreqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          const lfo = audioCtx.createOscillator();
+          lfo.frequency.setValueAtTime(0.1 + idx * 0.05, audioCtx.currentTime);
+          const lfoGain = audioCtx.createGain();
+          lfoGain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+          lfo.connect(lfoGain);
+          lfoGain.connect(oscGain.gain);
+          lfo.start();
+
+          oscGain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+          osc.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start();
+        });
+      }
+
+      function toggleSound() {
+        if (!audioCtx) initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const eqIcon = document.getElementById('eq-icon');
+
+        if (isSoundPlaying) {
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+          if (eqIcon) eqIcon.classList.add('hidden');
+          isSoundPlaying = false;
+        } else {
+          masterGain.gain.exponentialRampToValueAtTime(0.1, audioCtx.currentTime + 1);
+          if (eqIcon) eqIcon.classList.remove('hidden');
+          isSoundPlaying = true;
+        }
+      }
+
+      document.getElementById('btn-sound').addEventListener('click', toggleSound);
+
+      function playCyberChime() {
+        if (!audioCtx || !isSoundPlaying) return;
+        const chimeOsc = audioCtx.createOscillator();
+        const chimeGain = audioCtx.createGain();
+
+        chimeOsc.type = 'triangle';
+        chimeOsc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        chimeOsc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.5);
+
+        chimeGain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+
+        chimeOsc.connect(chimeGain);
+        chimeGain.connect(masterGain);
+        chimeOsc.start();
+        chimeOsc.stop(audioCtx.currentTime + 1.2);
+      }
+
+
+      // 5. URL Parameters Handling (?name=Aman&badge=Bhai)
+      const urlParams = new URLSearchParams(window.location.search);
+      const recipientNameText = document.getElementById('s2-name');
+      const recipientBadgeText = document.getElementById('recipient-badge-text');
+
+      if (urlParams.has('name') && recipientNameText) {
+        recipientNameText.textContent = urlParams.get('name');
+      }
+      if (urlParams.has('badge') && recipientBadgeText) {
+        recipientBadgeText.textContent = urlParams.get('badge');
+      }
+
+
+      // 6. Secret Blessing Modal Logic
+      const modalSecret = document.getElementById('modal-secret-star');
+      const btnSecretStar = document.getElementById('btn-secret-star');
+      const closeModalSecret = document.getElementById('close-modal-secret');
+
+      function openModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        const content = modal.querySelector('div');
+        if (content) {
+          content.classList.remove('scale-90');
+          content.classList.add('scale-100');
+        }
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        const content = modal.querySelector('div');
+        if (content) {
+          content.classList.remove('scale-100');
+          content.classList.add('scale-90');
+        }
+      }
+
+      if (btnSecretStar) {
+        btnSecretStar.addEventListener('click', () => {
+          openModal(modalSecret);
+          playCyberChime();
+
+          // Particle Burst Addition on Canvas
+          for (let i = 0; i < 25; i++) {
+            nodes.push(new Node());
+          }
+        });
+      }
+
+      if (closeModalSecret) {
+        closeModalSecret.addEventListener('click', () => closeModal(modalSecret));
+      }
+
+    });
+  </script>
+</body>
+</html>
